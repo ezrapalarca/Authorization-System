@@ -1,0 +1,11 @@
+import { Navigate } from 'react-router-dom';
+
+export default function ProtectedRoute({ children, adminOnly = false }) {
+  const token = localStorage.getItem('access');
+  const user = JSON.parse(localStorage.getItem('user') || 'null');
+
+  if (!token || !user) return <Navigate to="/login" />;
+  if (adminOnly && !user.is_staff) return <Navigate to="/dashboard" />;
+
+  return children;
+}
